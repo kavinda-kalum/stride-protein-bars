@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride: 20g Protein Bars, Seven Flavours</title>
+<meta name="description" content="Seven flavours of STRIDE protein bar. 20 g protein, no added sugar, 60 g bar.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
+</head>
+<body class="locked">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- intro -->
+<div id="intro" aria-hidden="true">
+  <canvas id="introCv"></canvas>
+  <div class="logo-stamp">
+    <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#1c1a1f"/><path d="M7.5 24.5 14 13l3.6 6.2 2.6-4.2 8.3 9.5z" fill="#f0e8e0"/></svg>
+    <span>STRIDE</span>
+  </div>
+</div>
+
+<!-- nav -->
+<header class="nav pre" id="nav">
+  <a class="brand" href="#flavors" aria-label="Stride home">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><circle class="mk-bg" cx="18" cy="18" r="18"/><path class="mk-fg" d="M7.5 24.5 14 13l3.6 6.2 2.6-4.2 8.3 9.5z"/></svg>
+    <span>STRIDE</span>
+  </a>
+  <nav class="pill" id="pill" aria-label="Sections">
+    <span class="hl" id="hl"></span>
+    <a href="#flavors" data-s="flavors" class="on">Flavors</a>
+    <a href="#inside" data-s="inside">Inside</a>
+    <a href="#shop" data-s="shop">Shop</a>
+    <a href="#range" data-s="range">Range</a>
+  </nav>
+  <div class="acts">
+    <a class="chip off" href="#range">% OFF</a>
+    <a class="chip ic" href="#range" aria-label="Your cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-1.8 9.2a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8z"/><path d="m8 10 3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/></svg>
+      <span class="badge" id="badge">0</span>
+    </a>
+    <a class="cta" href="#range">First dibs</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · hero carousel -->
+  <section class="hero" id="flavors" aria-label="Flavours" tabindex="-1">
+    <div class="reveal" id="reveal"></div>
+    <div class="rings" id="rings"></div>
+    <div class="bits" id="bits"></div>
+    <div class="arc" id="arc"></div>
+    <button class="play" id="play" type="button" aria-label="Next flavour">
+      <svg viewBox="0 0 16 16"><path d="M2.5 8h10.5M8.6 3.4 13.2 8l-4.6 4.6" fill="none" stroke="#1c1a1f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1 class="title disp" id="title" aria-live="polite"></h1>
+  </section>
+
+  <!-- 2 · inside (pinned scroll). The 3D bar is drawn by the WebGL layer into #inBar's box. -->
+  <section class="inside" id="inside" aria-label="What's inside">
+    <div class="pin">
+      <div class="in-dark" id="inDark"></div>
+      <div class="in-frame" id="inFrame">
+        <div class="in-bar" id="inBar"></div>
+      </div>
+    </div>
+  </section>
+  <div class="in-front" id="inFront">
+    <div class="in-frame" id="inFrame2">
+      <h2 class="in-head disp" id="inHead"></h2>
+      <div class="in-icons" id="inIcons">
+        <button type="button" aria-label="Step 1: high protein"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></button>
+        <button type="button" aria-label="Step 2: no added sugar"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 14 10"/></svg></button>
+        <button type="button" aria-label="Step 3: energy boost"><svg viewBox="0 0 24 24"><path d="M13 2.5 5.5 13.5H12l-1 8 7.5-11H12z"/></svg></button>
+        <button type="button" aria-label="Step 4: your flavour"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L12 15.8l-5 2.8 1.2-5.5L4 9.3l5.6-.6z"/></svg></button>
+      </div>
+      <p class="in-cap mono" id="inCap"></p>
+    </div>
+    <div class="storm" id="storm"></div>
+  </div>
+
+  <!-- 3 · grab a bag -->
+  <section class="grab" id="shop" aria-label="Shop">
+    <h2 class="disp rv"><span class="ln2"><span>Grab</span></span><span class="ln2"><span>a bag</span></span></h2>
+    <p class="cap mono fade">Seven flavours. Same 20 g<br>protein, no added sugar.<br>Rs 899 a bar.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- 4 · build your 3 pack -->
+  <section class="build" id="range" aria-label="Build your 3 pack">
+    <h2 class="disp rv"><span class="ln2"><span>Build your</span></span><span class="ln2"><span><span class="box">3</span>pack &amp;</span></span><span class="ln2"><span>Save Rs 447</span></span></h2>
+    <p class="lkr mono fade">Three bars for Rs 2,250 instead of Rs 2,697</p>
+    <div class="glow" id="glow"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <button class="buy" id="buy" type="button"><span id="buyLabel">Add to cart</span><span class="pr">Rs 2,250</span></button>
+  </section>
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
