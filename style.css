@@ -28,8 +28,7 @@ a{color:inherit;text-decoration:none}
 #intro{position:fixed;inset:0;z-index:100;background:var(--flav);display:grid;place-items:center;overflow:hidden}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
 #intro .logo-stamp{position:relative;z-index:2;display:flex;align-items:center;gap:calc(var(--u)*22);opacity:0}
-#intro .logo-stamp svg{width:calc(var(--u)*120);height:calc(var(--u)*120)}
-#intro .logo-stamp span{font-family:Inter;font-weight:800;letter-spacing:.06em;font-size:calc(var(--u)*72)}
+#intro .logo-stamp img{display:block;width:min(calc(var(--u)*560),78vw);height:auto}
 #intro.logo{background:var(--cream)}
 #intro.logo canvas{display:none}
 #intro.gone{display:none}
@@ -40,7 +39,7 @@ a{color:inherit;text-decoration:none}
   color:var(--ink);transition:color .4s}
 .nav.pre{transform:translateY(-110%)}
 .brand{display:flex;align-items:center;gap:calc(var(--n)*19);font-weight:800;letter-spacing:.06em;font-size:calc(var(--n)*15.5)}
-.brand svg{width:calc(var(--n)*36);height:calc(var(--n)*36)}
+.brand img{height:calc(var(--n)*38);width:auto;transition:filter .4s}
 .brand .mk-bg{fill:var(--ink);transition:fill .4s}.brand .mk-fg{fill:var(--cream)}
 .pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:calc(var(--n)*6);padding:calc(var(--n)*5);
   border:1.5px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -59,7 +58,7 @@ a{color:inherit;text-decoration:none}
 .cta{height:calc(var(--n)*37);padding:0 calc(var(--n)*21);border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:calc(var(--n)*14.5);
   display:grid;place-items:center;transition:background .4s,color .4s}
 .nav.dark{color:var(--cream)}
-.nav.dark .mk-bg{fill:var(--cream)}.nav.dark .mk-fg{fill:var(--dark)}
+.nav.dark .brand img{filter:invert(1) hue-rotate(180deg)}
 .nav.dark .pill{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04)}
 .nav.dark .pill a.on{color:var(--ink)}
 .nav.dark .chip{border-color:rgba(255,255,255,.35)}
@@ -189,7 +188,7 @@ html.lenis,html.lenis body{height:auto}
 /* ---------- mobile ---------- */
 @media (max-width:819px){
   .nav{--n:1px;height:64px;padding:0 14px}
-  .brand{font-size:14px;gap:10px}.brand svg{width:32px;height:32px}
+  .brand{font-size:14px;gap:10px}.brand img{height:32px}
   .chip.off{display:none}
   .acts{gap:8px}.chip.ic{width:40px;height:34px}.cta{height:34px;padding:0 15px;font-size:13.5px}
   .pill{position:fixed;left:50%;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.9)}

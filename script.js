@@ -505,7 +505,7 @@ FLAVS.forEach((f, i) => {
     pk.classList.remove('poke'); void pk.offsetWidth; pk.classList.add('poke');
   });
   // "+" adds a bag of this flavour to the cart: its bar flies into the basket
-  c.querySelector('.add').addEventListener('click', () => flyToCart([c.querySelector('.pk')], () => addToCart(1)));
+  c.querySelector('.add').addEventListener('click', () => flyToCart([c.querySelector('.pk')], () => addToCart({type: 'bar', f: i})));
 });
 function pokeScale(now) {
   const t = (now - pokeAt) / 500; if (t < 0 || t > 1) return [1, 1];
@@ -517,7 +517,7 @@ function pokeScale(now) {
 /* ---------- build your 3 pack ---------- */
 const glow = $('#glow'), thumbs = $('#thumbs');
 const SLOT_POS = [[.502,.37],[.348,.593],[.648,.593]];
-const pack = [null, null, null]; let packTouched = false, cartCount = 0;
+const pack = [null, null, null]; let packTouched = false;
 const slotEls = SLOT_POS.map((p, n) => {
   const s = document.createElement('div'); s.className = 'slot';
   s.style.left = p[0] * 100 + '%'; s.style.top = p[1] * 100 + '%';
@@ -585,16 +585,23 @@ function flyToCart(srcs, onLand) {
     };
   });
 }
-function addToCart(items) {
-  cartCount += items;
-  const badge = $('#badge'); badge.textContent = cartCount; badge.classList.add('on');
+/* the cart lives in store.js (saved in the browser); the badge shows how many items are in it */
+function syncBadge() {
+  const n = StrideCart.count(), badge = $('#badge');
+  badge.textContent = n; badge.classList.toggle('on', n > 0);
+}
+addEventListener('cart:change', syncBadge);
+syncBadge();
+function addToCart(item) {
+  StrideCart.add(item);
+  const badge = $('#badge');
   badge.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}], {duration:reduce ? 0 : 350, easing:'cubic-bezier(.22,.9,.24,1)'});
 }
 let buyTimer = 0;
 $('#buy').addEventListener('click', () => {
   if (pack.includes(null)) return;
-  const srcs = slotEls.map(s => s.querySelector('i'));
-  flyToCart(srcs, () => addToCart(1));
+  const srcs = slotEls.map(s => s.querySelector('i')), picked = [...pack];
+  flyToCart(srcs, () => addToCart({type: 'pack', fl: picked}));
   // the pack empties so a new one can be picked
   setTimeout(() => {
     pack.fill(null); packTouched = true; syncPack();

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your cart | STRIDE Protein Bars</title>
+<meta name="description" content="Your STRIDE protein bar cart. 20 g protein, no added sugar, island-wide delivery in Sri Lanka.">
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="200" height="121"><span>STRIDE</span></a>
+    <nav class="links" aria-label="Shop sections">
+      <a href="index.html#flavors">Flavours</a>
+      <a href="index.html#shop">Shop</a>
+      <a href="index.html#range">Build a pack</a>
+      <a href="cart.html" aria-current="page">Cart</a>
+    </nav>
+    <a class="cartchip" href="cart.html" aria-label="Your cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.8 9.2a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8z"/><path d="m8 10 3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/></svg>
+      <span class="badge" id="badge">0</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="head">
+      <h1 class="disp">Your cart</h1>
+      <ol class="steps" aria-label="Checkout steps">
+        <li aria-current="step"><b>1</b>Cart</li>
+        <li><b>2</b>Details</li>
+        <li><b>3</b>Done</li>
+      </ol>
+    </div>
+
+    <div class="grid" id="full" hidden>
+      <section aria-label="Items in your cart">
+        <ul class="lines" id="lines"></ul>
+        <div class="quick">
+          <h2 class="disp">Add a bar</h2>
+          <p>Rs 899 each. Tap a flavour to add it.</p>
+          <div class="qa" id="qa"></div>
+        </div>
+      </section>
+
+      <aside class="summary" aria-label="Order summary">
+        <h2 class="disp">Summary</h2>
+        <p class="freemsg" id="freemsg"></p>
+        <div class="freebar" aria-hidden="true"><i id="freebar"></i></div>
+        <dl class="rows">
+          <div><dt>Subtotal</dt><dd id="sub">Rs 0</dd></div>
+          <div><dt>Delivery</dt><dd id="del">Rs 0</dd></div>
+          <div class="total"><dt>Total</dt><dd id="total">Rs 0</dd></div>
+        </dl>
+        <a class="btn light block" href="checkout.html" id="toCheckout">Checkout <span class="pr" id="ctaTotal"></span></a>
+        <p class="note">Island-wide delivery in 2 to 4 working days. Free delivery over Rs 5,000.</p>
+      </aside>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <div class="bars" id="emptyBars" aria-hidden="true"></div>
+      <h2 class="disp">Your cart is empty</h2>
+      <p>Seven flavours, 20 g protein each, no added sugar.</p>
+      <a class="btn" href="index.html#shop">Shop flavours</a>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="store.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>
